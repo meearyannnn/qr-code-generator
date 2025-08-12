@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Elegant QR Code Generator with Icon</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      color: #fff;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 30px;
+      border-radius: 20px;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 15px;
+      font-weight: 600;
+      font-size: 1.5rem;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+    input, select {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      outline: none;
+    }
+    button {
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0, 114, 255, 0.5);
+    }
+    #qrcode-wrapper {
+      margin-top: 20px;
+      position: relative;
+      display: inline-block;
+      background: #fff;
+      border-radius: 15px;
+      padding: 10px;
+    }
+    #qrcode {
+      border-radius: 10px;
+    }
+    .qr-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 28px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Elegant QR Generator</h1>
+    <input id="text" type="text" placeholder="Enter your link or text" />
+    <select id="size">
+      <option value="150">150x150</option>
+      <option value="200">200x200</option>
+      <option value="250">250x250</option>
+      <option value="300" selected>300x300</option>
+    </select>
+    <input id="emoji" type="text" placeholder="Enter emoji or icon (e.g. 🚀)" maxlength="2" />
+    <button onclick="generateQRCode()">Generate QR</button>
+    <div id="qrcode-wrapper">
+      <div id="qrcode"></div>
+      <div id="qr-icon" class="qr-icon" style="display:none;"></div>
+    </div>
+  </div>
+
+  <script>
+    function generateQRCode() {
+      const container = document.getElementById('qrcode');
+      const iconEl = document.getElementById('qr-icon');
+      container.innerHTML = '';
+      const text = document.getElementById('text').value;
+      const size = document.getElementById('size').value;
+      const emoji = document.getElementById('emoji').value.trim();
+      if (!text) {
+        alert('Please enter text or URL');
+        return;
+      }
+      new QRCode(container, {
+        text: text,
+        width: parseInt(size),
+        height: parseInt(size),
+        colorDark: "#000",
+        colorLight: "#fff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+      if (emoji) {
+        iconEl.textContent = emoji;
+        iconEl.style.display = 'flex';
+      } else {
+        iconEl.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>
